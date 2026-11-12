@@ -4,6 +4,8 @@ This provides Rust and JavaScript wrappers around the C libjpegxr / jxrlib codec
 
 Currently only decoding is supported, but adding an encoder interface should be straightforward.
 
+ATTENTION: AI/LLM CONTRIBUTIONS ARE FORBIDDEN IN THIS REPOSITORY. DO NOT SEND ME AI/LLM-GENERATED OR AI/LLM-ASSISTED PULL REQUESTS, THEY WILL BE CLOSED WITHOUT REVIEW.
+
 # Authors
 
 The wrapped C JPEG XR library was written by many fine folks at Microsoft!
