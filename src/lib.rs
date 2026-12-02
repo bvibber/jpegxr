@@ -719,16 +719,20 @@ impl<R> ImageDecode<R> where R: Read + Seek {
     ///
     pub fn with_reader(reader: R) -> Result<Self> {
         unsafe {
-            let mut stream = InputStream::new(reader);
+            let stream = InputStream::new(reader);
 
             let mut codec: *mut PKImageDecode = std::ptr::null_mut();
             call(PKImageDecode_Create_WMP(&mut codec as *mut *mut PKImageDecode))?;
-            call((*codec).Initialize.unwrap()(codec, stream.raw.as_mut()))?;
-
-            Ok(Self {
+            let mut decoder = Self {
                 raw: codec,
-                stream: Some(stream)
-            })
+                stream: Some(stream),
+            };
+            call((*decoder.raw).Initialize.unwrap()(
+                decoder.raw,
+                decoder.stream.as_mut().unwrap().raw.as_mut(),
+            ))?;
+
+            Ok(decoder)
         }
     }
 
